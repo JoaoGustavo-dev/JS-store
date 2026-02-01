@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrinho de compras</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛍️</text></svg>"
+    />
+    <script
+      src="https://kit.fontawesome.com/67dadb9850.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body>
+    <header>
+      <h1>JS Store</h1>
+      <button class="cart-shopping">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </button>
+    </header>
+
+    <section id="filtros" class="filtros-container">
+      <input
+        type="text"
+        id="input-pesquisa"
+        placeholder="Digite o que você procura..."
+      />
+      <div class="filtros-categorias">
+        <button class="btn-filtro ativo" data-categoria="all">Todos</button>
+        <button class="btn-filtro" data-categoria="men's clothing">
+          Masculino
+        </button>
+        <button class="btn-filtro" data-categoria="women's clothing">
+          Feminino
+        </button>
+        <button class="btn-filtro" data-categoria="jewelery">Joias</button>
+        <button class="btn-filtro" data-categoria="electronics">
+          Eletrônicos
+        </button>
+      </div>
+    </section>
+
+    <div id="vitrine-produtos" class="vitrine-produtos">
+      <div id="loading" class="loader"></div>
+    </div>
+
+    <div class="overlay-carrinho" id="overlay-carrinho"></div>
+
+    <aside class="carrinho-lateral">
+      <div class="header-carrinho">
+        <h2>Seu Carrinho</h2>
+        <button id="fechar-carrinho">X</button>
+      </div>
+
+      <div class="lista-produtos"></div>
+
+      <div class="footer-carrinho">
+        <p>Total: <span id="preco-total"></span></p>
+        <button id="finalizar-compra" class="botao-finalizar">
+          Finalizar Compra
+        </button>
+      </div>
+    </aside>
+
+    <div id="modal-produto" class="modal-overlay">
+      <div class="modal-content">
+        <button id="fechar-modal" class="modal-close">&times;</button>
+
+        <div class="modal-body">
+          <div class="modal-img-container">
+            <img id="modal-img" src="" alt="" />
+          </div>
+
+          <div class="modal-info">
+            <h2 id="modal-titulo"></h2>
+            <p id="modal-descricao"></p>
+            <span id="modal-preco" class="modal-price"></span>
+            <button id="modal-add" class="modal-btn-add">
+              Adicionar ao Carrinho
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
